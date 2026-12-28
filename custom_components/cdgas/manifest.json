@@ -1,10 +1,12 @@
 {
   "domain": "cdgas",
   "name": "Chengdu Gas",
-  "codeowners": [],
+  "codeowners": ["@calfolou"],
   "config_flow": true,
   "dependencies": ["recorder"],
+  "documentation": "https://github.com/calfolou/chengdu_gas",
   "integration_type": "service",
   "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/calfolou/chengdu_gas/issues",
   "version": "0.2.7"
 }

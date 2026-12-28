@@ -1,6 +1,16 @@
 # 成都燃气 Home Assistant 集成
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/calfolou/chengdu_gas/main/icon.png" alt="成都燃气" width="128" height="128">
+</p>
+
 在 Home Assistant 里看成都燃气的欠费、阶梯余量和月度账单。集成读取成都燃气微网厅默认燃气卡，适合想在能源面板一起看家庭用量和费用的用户。所有操作都用于查询。
+
+<p align="center">
+  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=calfolou&repository=chengdu_gas&category=integration">
+    <img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="在 HACS 中打开">
+  </a>
+</p>
 
 ## 能看什么
 
