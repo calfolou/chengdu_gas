@@ -104,6 +104,7 @@ class Snapshot:
     bills: tuple[Bill, ...]
     stale: bool = False
     meter_reading: MeterReading | None = None
+    profile_raw: dict[str, object] | None = None
 
 
 def _number(value: object) -> float | None:
@@ -297,7 +298,9 @@ class CdgasClient:
             code = "unknown"
         raise CdgasError(f"{path} rejected the request (code {code})")
 
-    async def _default_card(self, expected: str | None) -> tuple[str, str]:
+    async def _default_card(
+        self, expected: str | None
+    ) -> tuple[str, str, dict[str, object]]:
         profile = await self._request("/my/getUserInfo")
         if not isinstance(profile, dict):
             raise CdgasError("Invalid profile response")
@@ -308,7 +311,7 @@ class CdgasClient:
         key = sha256(number.encode()).hexdigest()
         if expected is not None and expected != key:
             raise CardChanged("The default gas card has changed")
-        return number, key
+        return number, key, profile
 
     async def _bill_response(self, number: str, page: int, page_size: int):
         return await self._request(
@@ -370,7 +373,9 @@ class CdgasClient:
         except (AttributeError, KeyError, TypeError, ValueError):
             raise CdgasError("Incomplete or invalid bill history") from None
 
-    async def _snapshot(self, number: str, key: str) -> Snapshot:
+    async def _snapshot(
+        self, number: str, key: str, profile: dict[str, object]
+    ) -> Snapshot:
         summary = await self._request("/micro/bill/arrearage", {"consNo": number})
         steps = await self._request("/micro/bill/stepFeeInfo", {})
         bills = await self._all_bills(number)
@@ -397,6 +402,7 @@ class CdgasClient:
                 tiers,
                 bills,
                 meter_reading=meter_reading,
+                profile_raw=profile,
             )
         except (AttributeError, KeyError, TypeError, ValueError):
             raise CdgasError("Invalid gas bill summary") from None
@@ -438,7 +444,9 @@ class CdgasClient:
     async def bill_page(self, expected: str, page: int) -> BillPage:
         """Fetch one history page for the configured default card."""
 
-        async def fetch(number: str, _key: str) -> BillPage:
+        async def fetch(
+            number: str, _key: str, _profile: dict[str, object]
+        ) -> BillPage:
             return await self._bill_page(number, page)
 
         return await self._authenticated(fetch, expected)

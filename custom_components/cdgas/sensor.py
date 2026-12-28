@@ -1,5 +1,6 @@
 """Billing and tariff sensors."""
 
+import json
 from collections.abc import Callable
 from dataclasses import asdict, dataclass
 
@@ -33,6 +34,20 @@ def _used_percent(tier: Tier | None) -> float | None:
 
 
 SENSORS = (
+    CdgasSensorDescription(
+        key="profile_raw",
+        icon="mdi:code-json",
+        value=lambda data: (
+            json.dumps(
+                data.profile_raw,
+                ensure_ascii=False,
+                sort_keys=True,
+                separators=(",", ":"),
+            )
+            if data.profile_raw is not None
+            else None
+        ),
+    ),
     CdgasSensorDescription(
         key="arrears",
         device_class=SensorDeviceClass.MONETARY,
