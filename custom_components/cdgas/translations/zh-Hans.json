@@ -33,14 +33,6 @@
   },
   "entity": {
     "sensor": {
-      "arrearage_raw": {
-        "name": "欠费接口原文",
-        "state_attributes": {
-          "decrypted_response": {
-            "name": "解密响应原文"
-          }
-        }
-      },
       "remote_meter_reading": {
         "name": "远传气表读数",
         "state_attributes": {
@@ -51,6 +43,9 @@
       },
       "arrears": {
         "name": "欠费总额"
+      },
+      "gas_balance": {
+        "name": "气费余额"
       },
       "bill_month": {
         "name": "最近账单月份"

@@ -104,7 +104,7 @@ class Snapshot:
     bills: tuple[Bill, ...]
     stale: bool = False
     meter_reading: MeterReading | None = None
-    arrearage_raw: dict[str, object] | None = None
+    balance_cny: float | None = None
 
 
 def _number(value: object) -> float | None:
@@ -373,8 +373,6 @@ class CdgasClient:
 
     async def _snapshot(self, number: str, key: str) -> Snapshot:
         summary = await self._request("/micro/bill/arrearage", {"consNo": number})
-        if not isinstance(summary, dict):
-            raise CdgasError("Invalid gas bill summary")
         steps = await self._request("/micro/bill/stepFeeInfo", {})
         bills = await self._all_bills(number)
         meter_reading = await self._meter_reading(number)
@@ -400,7 +398,7 @@ class CdgasClient:
                 tiers,
                 bills,
                 meter_reading=meter_reading,
-                arrearage_raw=summary,
+                balance_cny=_number(summary.get("balance")),
             )
         except (AttributeError, KeyError, TypeError, ValueError):
             raise CdgasError("Invalid gas bill summary") from None

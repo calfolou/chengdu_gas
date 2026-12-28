@@ -33,14 +33,6 @@
   },
   "entity": {
     "sensor": {
-      "arrearage_raw": {
-        "name": "Raw arrearage response",
-        "state_attributes": {
-          "decrypted_response": {
-            "name": "Decrypted response"
-          }
-        }
-      },
       "remote_meter_reading": {
         "name": "Remote gas meter reading",
         "state_attributes": {
@@ -51,6 +43,9 @@
       },
       "arrears": {
         "name": "Total arrears"
+      },
+      "gas_balance": {
+        "name": "Gas balance"
       },
       "bill_month": {
         "name": "Latest bill month"

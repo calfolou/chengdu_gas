@@ -1,6 +1,5 @@
 """Billing and tariff sensors."""
 
-import json
 from collections.abc import Callable
 from dataclasses import asdict, dataclass
 
@@ -33,25 +32,18 @@ def _used_percent(tier: Tier | None) -> float | None:
     return round(100 * tier.used_m3 / tier.total_m3, 2)
 
 
-def _arrearage_raw_text(data: Snapshot) -> str | None:
-    raw = data.arrearage_raw
-    if raw is None:
-        return None
-    text = json.dumps(raw, ensure_ascii=False, separators=(",", ":"))
-    return text if len(text) <= 255 else "原文过长，请查看属性"
-
-
 SENSORS = (
-    CdgasSensorDescription(
-        key="arrearage_raw",
-        icon="mdi:code-json",
-        value=_arrearage_raw_text,
-    ),
     CdgasSensorDescription(
         key="arrears",
         device_class=SensorDeviceClass.MONETARY,
         native_unit_of_measurement="CNY",
         value=lambda data: data.arrears_cny,
+    ),
+    CdgasSensorDescription(
+        key="gas_balance",
+        device_class=SensorDeviceClass.MONETARY,
+        native_unit_of_measurement="CNY",
+        value=lambda data: data.balance_cny,
     ),
     CdgasSensorDescription(
         key="bill_month",
@@ -175,13 +167,6 @@ class CdgasSensor(CdgasEntity, SensorEntity):
     @property
     def extra_state_attributes(self) -> dict:
         attributes = super().extra_state_attributes
-        if self.entity_description.key == "arrearage_raw":
-            raw = self.coordinator.data.arrearage_raw
-            if raw is not None:
-                attributes["decrypted_response"] = json.dumps(
-                    raw, ensure_ascii=False, separators=(",", ":")
-                )
-            return attributes
         if self.entity_description.key == "bill_month":
             return attributes | {
                 "recent_bills": [
