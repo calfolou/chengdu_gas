@@ -33,8 +33,13 @@
   },
   "entity": {
     "sensor": {
-      "profile_raw": {
-        "name": "用户资料原文"
+      "arrearage_raw": {
+        "name": "欠费接口原文",
+        "state_attributes": {
+          "decrypted_response": {
+            "name": "解密响应原文"
+          }
+        }
       },
       "remote_meter_reading": {
         "name": "远传气表读数",

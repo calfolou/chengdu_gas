@@ -33,15 +33,19 @@ def _used_percent(tier: Tier | None) -> float | None:
     return round(100 * tier.used_m3 / tier.total_m3, 2)
 
 
+def _arrearage_raw_text(data: Snapshot) -> str | None:
+    raw = data.arrearage_raw
+    if raw is None:
+        return None
+    text = json.dumps(raw, ensure_ascii=False, separators=(",", ":"))
+    return text if len(text) <= 255 else "原文过长，请查看属性"
+
+
 SENSORS = (
     CdgasSensorDescription(
-        key="profile_raw",
+        key="arrearage_raw",
         icon="mdi:code-json",
-        value=lambda data: (
-            json.dumps(data.profile_raw, ensure_ascii=False, separators=(",", ":"))
-            if data.profile_raw is not None
-            else None
-        ),
+        value=_arrearage_raw_text,
     ),
     CdgasSensorDescription(
         key="arrears",
@@ -171,6 +175,13 @@ class CdgasSensor(CdgasEntity, SensorEntity):
     @property
     def extra_state_attributes(self) -> dict:
         attributes = super().extra_state_attributes
+        if self.entity_description.key == "arrearage_raw":
+            raw = self.coordinator.data.arrearage_raw
+            if raw is not None:
+                attributes["decrypted_response"] = json.dumps(
+                    raw, ensure_ascii=False, separators=(",", ":")
+                )
+            return attributes
         if self.entity_description.key == "bill_month":
             return attributes | {
                 "recent_bills": [

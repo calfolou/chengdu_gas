@@ -35,9 +35,9 @@ class SnapshotCache:
                 },
                 bills=tuple(Bill(**value) for value in data["bills"]),
                 meter_reading=MeterReading(**meter) if isinstance(meter, dict) else None,
-                profile_raw=(
-                    data["profile_raw"]
-                    if isinstance(data.get("profile_raw"), dict)
+                arrearage_raw=(
+                    data["arrearage_raw"]
+                    if isinstance(data.get("arrearage_raw"), dict)
                     else None
                 ),
             )

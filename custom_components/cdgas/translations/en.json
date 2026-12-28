@@ -33,8 +33,13 @@
   },
   "entity": {
     "sensor": {
-      "profile_raw": {
-        "name": "Raw profile"
+      "arrearage_raw": {
+        "name": "Raw arrearage response",
+        "state_attributes": {
+          "decrypted_response": {
+            "name": "Decrypted response"
+          }
+        }
       },
       "remote_meter_reading": {
         "name": "Remote gas meter reading",
